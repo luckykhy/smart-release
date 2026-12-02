@@ -1,0 +1,10 @@
+﻿{
+    "processes":  307,
+    "pid":  16796,
+    "tiers":  "K=80 P=179 U=45 R=3",
+    "cycle":  201,
+    "pressure":  "medium",
+    "at":  "2026-12-01T09:28:36.1860894+08:00",
+    "mode":  "execute",
+    "actedTotal":  250
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updated": "2026-11-25",
+  "_comment": "SmartRelease 配置。进程名不带 .exe；修改后无需重启，下一轮生效",
+
+  "keep": {
+    "_comment": "用户明确需要保留后台的软件——算法永不释放它们。2026-11-25 加入 agent 应用：Electron/终端型 AI 工具被挂起时窗口完全冻结，用户会当成崩溃（MiniMax Code 一天内被挂起 9 次），且修剪 Chromium 工作集容易诱发分配失败",
+    "processes": [
+      "OneDrive",
+      "MateBookService",
+      "BasicService",
+      "HiConnectivityService",
+      "HwDistributedMainService",
+      "msedge",
+      "MiniMax Code",
+      "Qoder",
+      "opencode",
+      "claude",
+      "ZCode",
+      "FileCoAuth",
+      "msedgewebview2"
+    ]
+  },
+
+  "comm": {
+    "_comment": "通信/同步类进程：只修剪不挂起，避免心跳超时掉线",
+    "processes": ["OneDrive", "WeChat", "QQ", "DingTalk", "Feishu", "Lark", "Teams", "Outlook", "Mail"]
+  },
+
+  "kill": {
+    "_comment": "用户明确要处理的进程；即使在此列表中，默认也只挂起（allowTerminate=true 才会结束进程）",
+    "processes": []
+  },
+
+  "protected": {
+    "_comment": "在系统内置保护名单之外追加",
+    "processes": []
+  },
+
+  "patterns": {
+    "_comment": "名字匹配这些模式的进程优先处理（仅在未被 keep/protected 命中时）",
+    "releaseFirst": ["*Updater*", "*Update*", "*CrashReporter*", "*Telemetry*", "*Report*", "*Uninstall*"]
+  },
+
+  "thresholds": {
+    "idleMinutes": 15,
+    "minWsMB": 50,
+    "sampleSeconds": 5,
+    "intervalSeconds": 300,
+    "cooldownMinutes": 10,
+    "maxActionsPerCycle": 5,
+    "allowTerminate": false,
+    "memFreeHighPct": 35,
+    "memFreeLowPct": 15
+  }
+}
